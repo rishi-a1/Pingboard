@@ -8,7 +8,7 @@ import { Strategy as LocalStrategy } from 'passport-local';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import './models/user.mjs';
+import './models/userdb.mjs';
 import './models/Monitor.mjs';
 import './models/db.mjs';
 
