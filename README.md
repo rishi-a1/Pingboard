@@ -47,7 +47,7 @@ An Example Check:
 
 ## [Link to Commented First Draft Schema](models/)
 
-[User](models/db.mjs), [Monitor](models/monitor.mjs), [Check](models/userdb.mjs)
+[Monitor](models/monitor.mjs), [Check](models/userdb.mjs)
 
 ## Wireframes
 
