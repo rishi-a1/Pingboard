@@ -11,30 +11,22 @@ PingBoard is a web app that will allow users to keep track of multiple monitored
 
 The application will store Users, Monitors and Checks
 
-* users can have multiple monitors (via references)
-* each monitor can have multiple checks (via references, since checks pile up over time)
+* users can have multiple monitors
+* each monitor can have multiple checks - A check is simply a ping to a site specfied by the monitor
 
-An Example User:
-
-```javascript
-{
-  username: "rishi",
-  hash: // a password hash,
-  createdAt: // timestamp
-}
-```
+The users here will be stored by betterAuth with their own schema so I do not employ a User schema
 
 An Example Monitor:
 
 ```javascript
 {
-  user: // a reference to a User object
+  user: // user object from mongoose scheme
   name: "Portfolio site",
   url: "https://example.com",
   intervalSeconds: 60,
   latencyThresholdMs: 800,
-  isActive: true,
-  status: "up", // up, down, degraded or pending
+  isActive: true, 
+  status: "up", // up, down, pending
   lastCheckedAt: // timestamp
 }
 ```
@@ -43,7 +35,7 @@ An Example Check:
 
 ```javascript
 {
-  monitor: // a reference to a Monitor object
+  monitor: // a reference to a Monitor object from mongoose schema
   checkedAt: // timestamp
   statusCode: 200,
   latencyMs: 212,
@@ -55,54 +47,49 @@ An Example Check:
 
 ## [Link to Commented First Draft Schema](models/)
 
-[User](models/User.mjs), [Monitor](models/Monitor.mjs), [Check](models/Check.mjs)
+[User](models/db.mjs), [Monitor](models/monitor.mjs), [Check](models/userdb.mjs)
 
 ## Wireframes
 
 /dashboard - page for showing all monitors
 
-```
-+--------------------------------------------------------------+
-| PingBoard          [Dashboard]  [Add Monitor]   rishi [Logout] |
-+--------------------------------------------------------------+
-| Portfolio site   https://example.com        UP    99.9% (24h)  |
-|  latency: ▁▂▂▃▂▂▇▂▂▁   avg 212ms      [Pause] [Edit] [Delete]  |
-|--------------------------------------------------------------|
-| My API           https://api.example.com    DOWN  91.2% (24h)  |
-|  latency: ▂▂▃▃▇▇▇▇ ✖   avg 640ms      [Pause] [Edit] [Delete]  |
-+--------------------------------------------------------------+
-```
+![dashboard logged in](documentation/dashboard-logged-in.jpg)
+
+![dashboard logged out](documentation/dashboard-logged-out.jpg)
 
 /monitors/new - page for creating a new monitor (/monitors/:id/edit is the same form, pre-filled)
 
-```
-+--------------------------------------+
-| Name:               [______________] |
-| URL:                [______________] |
-| Check every (sec):  [60 v]           |
-| Latency threshold:  [800] ms         |
-| [Save]  [Cancel]                     |
-+--------------------------------------+
-```
+![add monitor](documentation/add-monitor.jpg)
 
 /monitors/:id - page for showing a specific monitor
 
-```
-+--------------------------------------------------------------+
-| Portfolio site - UP                                          |
-| [ latency line chart, last 24h ]                             |
-| Recent checks: time | status code | latency | result           |
-+--------------------------------------------------------------+
-```
+![monitor detail](documentation/monitor-detail.jpg)
+
+/login - page to login in as an existing user
+
+![login](documentation/login.jpg)
+
+/register - page to register yourself as a user
+
+![register](documentation/register.jpg)
 
 ## Site map
 
 ```
-/ (landing) --> /register --> /dashboard
-            --> /login    --> /dashboard
+/ --> /register --> /dashboard if not authenticated otherwise: / --> /dashboard
+      /login    --> /dashboard if session no longer active
 
-/dashboard --> /monitors/new
-           --> /monitors/:id --> /monitors/:id/edit
+/dashboard --> /monitors
+                          --> /new
+                          --> /monitors/id/edit
+                          --> /monitors/id/delete
+                          --> /monitors/id/pause
+                          --> /monitors/id (allows for detailed view) --> /monitors/id/edit
+                                                                      --> /monitors/id/delete
+                                                                      --> /monitors/id/pause
+           --> /logout (On the navbar)
+
+When logged out everything except for the dashboard button goes to /register
 ```
 
 ## User Stories or Use Cases
@@ -114,6 +101,7 @@ An Example Check:
 5. as a user, I can view the latency history and uptime percentage of a monitor
 6. as a user, I can edit a monitor's check interval and latency threshold
 7. as a user, I can pause, resume or delete a monitor
+8. as a user, I can log out
 
 ## Research Topics
 
@@ -122,8 +110,8 @@ An Example Check:
     * planning to build it with Vite and serve the build from Express so there's one deployment
     * possible extras: React Router, Recharts for the latency chart
 * (5 points) Integrate user authentication
-    * I'm going to be using passport (passport-local strategy) for user authentication
-    * passwords will be hashed with bcrypt and sessions handled with express-session
+    * I'm going to be using betterAuth for User Authentication
+    * I considered using passport but this has better react integration and automatically hashes passwords so no need for bcrypt
     * /register and /login will be the register and login pages, and /dashboard and /monitors/* will only be accessible when logged in
     * a user will only be able to view and edit their own monitors
 
@@ -134,4 +122,3 @@ An Example Check:
 
 ## Annotations / References Used
 
-(none yet)
