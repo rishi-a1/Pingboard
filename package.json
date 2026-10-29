@@ -1,0 +1,31 @@
+{
+  "name": "final-project-r1shihub",
+  "version": "1.0.0",
+  "description": "Remembering to check whether your website is still up is waaaaay too difficult. Also, finding out it's down from an angry user leads to regrettable moments. Sooo... that's where PingBoard comes in!",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/issues"
+  },
+  "homepage": "https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "hbs": "^4.4.0",
+    "mongoose": "^9.11.4",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
+  }
+}
