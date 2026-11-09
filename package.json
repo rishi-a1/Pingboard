@@ -25,6 +25,7 @@
     "hbs": "^4.4.0",
     "mongodb": "^7.8.0",
     "mongoose": "^9.11.4",
+    "react-hook-form": "^7.91.0",
     "react-router-dom": "^7.18.5"
   }
 }

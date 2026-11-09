@@ -1,14 +1,18 @@
 import 'dotenv/config';
 import express from 'express';
 import mongoose from 'mongoose';
+import { MongoClient } from 'mongodb';
+
 import path from 'path';
-import { fromNodeHeaders } from "better-auth/node";
-import { fileURLToPath } from 'url';
-import { betterAuth } from "better-auth"
+import {fromNodeHeaders, toNodeHandler} from "better-auth/node";
+import {fileURLToPath} from 'url';
+import {betterAuth} from "better-auth"
 
 import './models/monitordb.mjs';
 import './models/checkdb.mjs';
 
+
+dotenv.config();
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -17,8 +21,12 @@ const client = new MongoClient(process.env.MONGODB_URI ?? 'mongodb://localhost:2
 export const auth = betterAuth({
   database: mongodbAdapter(client.db()),
   emailAndPassword: { enabled: true },
+  secret: process.env.BETTER_AUTH_SECRET,
+  baseURL: process.env.BETTER_AUTH_URL
 });
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
 app.all('/api/auth/*wildcard', toNodeHandler(auth)); // mounting betterAuth handler
 
