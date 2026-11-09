@@ -1,12 +1,10 @@
 import 'dotenv/config';
 import express from 'express';
-import session from 'express-session';
 import mongoose from 'mongoose';
-import bcrypt from 'bcrypt';
-import passport from 'passport';
-import { Strategy as LocalStrategy } from 'passport-local';
 import path from 'path';
+import { fromNodeHeaders } from "better-auth/node";
 import { fileURLToPath } from 'url';
+import { betterAuth } from "better-auth"
 
 import './models/monitordb.mjs';
 import './models/checkdb.mjs';
@@ -22,7 +20,25 @@ export const auth = betterAuth({
 });
 
 
-app.all('/api/auth/*', toNodeHandler(auth)); // mounting betterAuth handler
+app.all('/api/auth/*wildcard', toNodeHandler(auth)); // mounting betterAuth handler
+
+// custom middleware function that is used for authorization - will not be used globally because user needs to authenticate first
+async function requireAuth(req, res, next) {
+    const session = await auth.api.getSession({
+        headers: fromNodeHeaders(req.headers)
+    });
+
+    if (!session) {
+        return res.status(401).json({
+            error: "Unauthorized"
+        });
+    }
+
+    req.user = session.user;
+    next();
+}
+
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -31,14 +47,7 @@ app.use(express.urlencoded({ extended: false }));
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
-app.use(session({
-  secret: process.env.SESSION_SECRET ?? '',
-  resave: false,
-  saveUninitialized: false,
-}));
 
-app.use(passport.initialize());
-app.use(passport.session());
 
 // need to configure betterAuth fully
 // need to make auth routes (register, login, logout)
@@ -47,6 +56,9 @@ app.use(passport.session());
 // need to serve the built React app from /dist
 
 const PORT = process.env.PORT ?? 3000;
-// await mongoose.connect(process.env.MONGODB_URI);
-// app.listen(PORT);
+await mongoose.connect(process.env.MONGODB_URI);
+app.listen(PORT);
 
+app.get('/health', (req, res) => {
+  res.send('ok')
+})

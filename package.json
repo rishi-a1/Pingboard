@@ -19,12 +19,12 @@
   },
   "homepage": "https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub#readme",
   "dependencies": {
+    "better-auth": "^1.7.18",
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
-    "express-session": "^1.19.0",
     "hbs": "^4.4.0",
+    "mongodb": "^7.8.0",
     "mongoose": "^9.11.4",
-    "passport": "^0.7.0",
-    "passport-local": "^1.0.0"
+    "react-router-dom": "^7.18.5"
   }
 }
