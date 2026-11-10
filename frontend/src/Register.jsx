@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { authClient } from "./lib/auth-client";
+import {useState} from "react";
+import {useNavigate, Link} from "react-router-dom";
+import {authClient} from "./lib/auth-client";
 
 export default function Register() {
   const navigate = useNavigate();
