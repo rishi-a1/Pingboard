@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { authClient } from "../lib/auth-client";
+import { authClient } from "./lib/auth-client";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -37,7 +37,8 @@ export default function Register() {
     navigate("/"); // signed in automatically after sign up by default
   }
   // returning the submission form by using handleSubmit as a callback
-  //  and handleInputChange as callbacks as well in each field. Rendering a submit button that is disbaled when the account
+  // and handleInputChange as callbacks as well in each field. Rendering a 
+  // submit button that is disabled when the account
   return (
     <form onSubmit={handleSubmit}>
       <h1>Create account</h1>

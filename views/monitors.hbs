@@ -1,0 +1,20 @@
+<h1>PingBoard Monitors</h1>
+
+<form method="POST" action="/monitors">
+  <input name="name" placeholder="Name" required>
+  <input name="url" type="url" placeholder="https://example.com" required>
+  <button type="submit">Add monitor</button>
+</form>
+
+<ul>
+  {{#each monitors}}
+    <li>
+      {{name}} - {{url}} - {{status}}
+      <form method="POST" action="/monitors/{{_id}}/delete" style="display:inline">
+        <button type="submit">Delete</button>
+      </form>
+    </li>
+  {{else}}
+    <li>No monitors yet.</li>
+  {{/each}}
+</ul>
