@@ -28,9 +28,9 @@ https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blo
 
 Authentication
 
-https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/c050e887d95b5be9f64554e7bf320e3d4d293186/app.mjs#L20
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/c050e887d95b5be9f64554e7bf320e3d4d293186/app.mjs#L20-L25
 
-https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/c050e887d95b5be9f64554e7bf320e3d4d293186/app.mjs#L39
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/c050e887d95b5be9f64554e7bf320e3d4d293186/app.mjs#L39-L52
 
 References 
 ---
