@@ -32,6 +32,8 @@ https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blo
 
 https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/c050e887d95b5be9f64554e7bf320e3d4d293186/app.mjs#L39-L52
 
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/5cc350972d2e7ae0e244a74537efcf6121ed9c10/frontend/src/lib/authClient.js#L1-L4
+
 References 
 ---
 Better Auth documentation, used for the betterAuth configuration and MongoDB adapter: https://www.better-auth.com/docs
