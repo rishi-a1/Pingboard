@@ -32,7 +32,7 @@ export default function Login() {
       setError(error.message ?? "Invalid email or password");
       return;
     }
-    navigate("/");
+    window.location.href = "/monitors";
   }
 
   return (

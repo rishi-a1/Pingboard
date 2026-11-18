@@ -21,16 +21,10 @@ export const auth = betterAuth({
   database: mongodbAdapter(client.db()),
   emailAndPassword: { enabled: true },
   secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.BETTER_AUTH_URL
+  baseURL: process.env.BETTER_AUTH_URL,
+  trustedOrigins: ["http://localhost:5173"]
 });
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-
-app.all('/api/auth/*wildcard', toNodeHandler(auth)); // mounting betterAuth handler
-
-
-// custom middleware function that is used for authorization - will not be used globally because user needs to authenticate first
 async function requireAuth(req, res, next) {
     const session = await auth.api.getSession({
         headers: fromNodeHeaders(req.headers)
@@ -46,23 +40,23 @@ async function requireAuth(req, res, next) {
     next();
 }
 
+app.all('/api/auth/*wildcard', toNodeHandler(auth)); // mounting betterAuth handler
+app.use(requireAuth);
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
-// need to configure betterAuth fully
-// need to make auth routes (register, login, logout)
-// need to make monitor routes (create, edit, pause, delete, list) using requireAuth
-// need to make scheduler that pings active monitors and stores Check documents
-// need to serve the built React app from /dist
 
-// monitor API consumed by the React frontend (no auth yet, so everything is under a shared demo user)
-app.get('/api/monitors', async (req, res) => {
-  const monitors = await Monitor.find({ user: 'demo' }).sort({ createdAt: -1 }).lean();
+
+// monitor API consumed by the React frontend
+app.get('/api/monitors', requireAuth, async (req, res) => {
+  const monitors = await Monitor.find({ user: req.user.id }).sort({ createdAt: -1 }).lean();
   res.json(monitors);
 });
 
-app.post('/api/monitors', async (req, res) => {
+app.post('/api/monitors', requireAuth, async (req, res) => {
   try {
     const monitor = await Monitor.create({
-      user: 'demo',
+      user: req.user.id,
       name: req.body.name,
       url: req.body.url,
     });
@@ -72,9 +66,9 @@ app.post('/api/monitors', async (req, res) => {
   }
 });
 
-app.delete('/api/monitors/:id', async (req, res) => {
+app.delete('/api/monitors/:id', requireAuth, async (req, res) => {
   try {
-    await Monitor.findOneAndDelete({ _id: req.params.id, user: 'demo' });
+    await Monitor.findOneAndDelete({ _id: req.params.id, user: req.user.id });
     res.status(204).end();
   } catch (err) {
     res.status(400).json({ error: err.message });
@@ -85,8 +79,6 @@ app.get('/health', (req, res) => {
   res.send('ok')
 })
 
-
-// serve the built React app; any non-API route falls through to index.html so React Router handles it
 const distDir = path.join(__dirname, 'frontend', 'dist');
 app.use(express.static(distDir));
 app.get('/*wildcard', (req, res) => {

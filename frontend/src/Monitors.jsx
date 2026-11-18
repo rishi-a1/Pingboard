@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { authClient } from "./lib/authClient";
+
 
 export default function Monitors() {
   const [monitors, setMonitors] = useState([]);       // the list shown on screen
@@ -6,7 +9,7 @@ export default function Monitors() {
   const [url, setUrl] = useState("");                 // url box
   const [errorMessage, setErrorMessage] = useState(""); // error text
   const [isLoading, setIsLoading] = useState(true);   // loading context to check when list arives
-
+  const navigate = useNavigate();
   // runs code after the page appears.
   useEffect(() => {
     async function loadMonitors() {
@@ -53,6 +56,11 @@ export default function Monitors() {
       setErrorMessage("Could not add monitor");
     }
   }
+  //handling logout
+  async function handleLogout() {
+    await authClient.signOut(); // tells the server to end the session and clear the cookie
+    navigate("/login");
+}
 
   // deleting monitor
   async function handleDelete(id) {
@@ -75,6 +83,7 @@ export default function Monitors() {
   return (
     <div>
       <h1>PingBoard Monitors</h1>
+      <button type="button" onClick={handleLogout}>Log out</button>
       <form onSubmit={handleSubmit}>
         <input
           placeholder="Name"
