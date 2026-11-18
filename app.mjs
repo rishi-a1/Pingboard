@@ -41,10 +41,11 @@ async function requireAuth(req, res, next) {
 }
 
 app.all('/api/auth/*wildcard', toNodeHandler(auth)); // mounting betterAuth handler
-app.use(requireAuth);
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-
+const distDir = path.join(__dirname, 'frontend', 'dist');
+app.use(express.static(distDir));
+app.use(requireAuth);
 
 
 // monitor API consumed by the React frontend
@@ -79,8 +80,6 @@ app.get('/health', (req, res) => {
   res.send('ok')
 })
 
-const distDir = path.join(__dirname, 'frontend', 'dist');
-app.use(express.static(distDir));
 app.get('/*wildcard', (req, res) => {
   res.sendFile(path.join(distDir, 'index.html'));
 });
