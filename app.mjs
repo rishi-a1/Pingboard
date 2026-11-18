@@ -22,7 +22,8 @@ export const auth = betterAuth({
   emailAndPassword: { enabled: true },
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL,
-  trustedOrigins: ["http://localhost:5173"]
+  trustedOrigins: ["http://localhost:5173", 
+  "https://final-project-r1shihub.onrender.com"]
 });
 
 async function requireAuth(req, res, next) {
@@ -79,7 +80,7 @@ app.get('/health', (req, res) => {
   res.send('ok')
 })
 
-app.get('/*wildcard', (req, res) => {
+app.get('/{*wildcard}', (req, res) => {
   res.sendFile(path.join(distDir, 'index.html'));
 });
 
