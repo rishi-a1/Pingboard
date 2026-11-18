@@ -45,7 +45,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 const distDir = path.join(__dirname, 'frontend', 'dist');
 app.use(express.static(distDir));
-app.use(requireAuth);
 
 
 // monitor API consumed by the React frontend
