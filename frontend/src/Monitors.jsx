@@ -31,45 +31,45 @@ export default function Monitors() {
   }, []);
 
   // add monitor when the form is submitted
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setErrorMessage("");
+    async function handleSubmit(event) {
+        event.preventDefault();
+        setErrorMessage("");
 
-    try {
-      const response = await fetch("/api/monitors", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name, url: url }),
-      });
-      const newMonitor = await response.json();
+        try {
+            const response = await fetch("/api/monitors", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: name, url: url }),
+            });
+            const newMonitor = await response.json();
 
-      if (!response.ok) {
-        setErrorMessage(newMonitor.error || "Could not add monitor");
-        return;
-      }
-      setMonitors([newMonitor, ...monitors]);
+            if (!response.ok) {
+                setErrorMessage(newMonitor.error || "Could not add monitor");
+                return;
+            }
+            setMonitors([newMonitor, ...monitors]);
 
-      // clear the form boxes
-      setName("");
-      setUrl("");
-    } catch (error) {
-      setErrorMessage("Could not add monitor");
+            // clear the form boxes
+            setName("");
+            setUrl("");
+        } catch (error) {
+            setErrorMessage("Could not add monitor");
+        }
     }
-  }
   //handling logout
-  async function handleLogout() {
-    await authClient.signOut(); // tells the server to end the session and clear the cookie
-    navigate("/login");
-}
+    async function handleLogout() {
+        await authClient.signOut(); // tells the server to end the session and clear the cookie
+        navigate("/login");
+    }
+
 
   // deleting monitor
-  async function handleDelete(id) {
-    setErrorMessage("");
-
-    const response = await fetch("/api/monitors/" + id, { method: "DELETE" });
-    if (!response.ok) {
-      setErrorMessage("Could not delete monitor");
-      return;
+    async function handleDelete(id) {
+        setErrorMessage("");
+        const response = await fetch("/api/monitors/" + id, { method: "DELETE" });
+        if (!response.ok) {
+            setErrorMessage("Could not delete monitor");
+        return;
     }
 
     // keep every one excpect deleted one
@@ -79,7 +79,11 @@ export default function Monitors() {
     setMonitors(remaining);
   }
 
-  // making form for 
+    function handleGoToDetail(id) {
+        navigate(`/monitors/${id}`);
+    }
+
+  // making jsx
   return (
     <div>
       <h1>PingBoard Monitors</h1>
@@ -112,6 +116,10 @@ export default function Monitors() {
             {monitor.name} - {monitor.url} - {monitor.status}
             {/* passing event listener to delete button */}
             <button onClick={() => handleDelete(monitor._id)}>Delete</button>
+            {/* passing event listener to viewing monitor button */}
+            <button type="button" onClick={() => {handleGoToDetail(monitor._id)}}>
+                View Monitor in Detail
+            </button>
           </li>
         ))}
       </ul>

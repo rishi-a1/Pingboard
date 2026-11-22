@@ -17,7 +17,6 @@ export default function App() {
           </ProtectedRoute>
         }
       />
-      {/* new */}
       <Route
         path="/monitors/:id"
         element={
