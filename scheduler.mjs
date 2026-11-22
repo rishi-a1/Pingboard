@@ -54,21 +54,16 @@ async function runDueChecks() {
   isRunning = true;
 
   try {
-    const now = new Date();
-    const dueMonitors = await Monitor.find({
-      isActive: true,
-      $or: [
-        { lastCheckedAt: { $exists: false } },
-        {
-          // lastCheckedAt + intervalSeconds is already in the past
-          $expr: {
-            $lte: [
-              { $add: ["$lastCheckedAt", { $multiply: ["$intervalSeconds", 1000] }] },
-              now,
-            ],
-          },
-        },
-      ],
+    const activeMonitors = await Monitor.find({ isActive: true });
+
+    const dueMonitors = activeMonitors.filter(function (monitor) {
+        // never checked yet, so it's due
+        if (!monitor.lastCheckedAt) {
+            return true;
+        }
+        // when this monitor should be checked next, in milliseconds
+        const dueAt = monitor.lastCheckedAt.getTime() + monitor.intervalSeconds * 1000;
+        return dueAt <= Date.now();
     });
 
     for (const monitor of dueMonitors) {
