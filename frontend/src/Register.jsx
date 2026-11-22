@@ -19,10 +19,10 @@ export default function Register() {
 
   async function handleSubmit(event) {
     event.preventDefault(); // react function that prevents a browser from flushing the react state by reloading
-    setErrorMessage(""); //initially setting error message to nothing
+    setErrorMessage(""); // initially setting error message to nothing
     setIsLoading(true);
 
-    //collecting the error if it exists and signing the user up
+    // collecting the error if it exists and signing the user up
     const { error: authError } = await authClient.signUp.email({
       name: formData.name,
       email: formData.email,

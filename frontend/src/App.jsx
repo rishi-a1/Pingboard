@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Register from './Register.jsx'
 import Login from './Login.jsx'
 import Monitors from './Monitors.jsx'
+import MonitorDetail from './MonitorDetail.jsx'   // new
 import ProtectedRoute from './ProtectedRoute.jsx'
 
 export default function App() {
@@ -13,6 +14,15 @@ export default function App() {
         element={
           <ProtectedRoute>
             <Monitors />
+          </ProtectedRoute>
+        }
+      />
+      {/* new */}
+      <Route
+        path="/monitors/:id"
+        element={
+          <ProtectedRoute>
+            <MonitorDetail />
           </ProtectedRoute>
         }
       />
