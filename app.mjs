@@ -87,6 +87,26 @@ app.get('/api/monitors/:id', requireAuth, async (req, res) => {
   }
 });
 
+// change how often a monitor is checked
+app.post('/api/monitors/:id', requireAuth, async (req, res) => {
+  try {
+    const intervalSeconds = Number(req.body.intervalSeconds);
+    if (!Number.isInteger(intervalSeconds) || intervalSeconds < 30) {
+      return res.status(400).json({ error: 'Interval must be a whole number of at least 30 seconds' });
+    }
+
+    const monitor = await Monitor.findOneAndUpdate(
+      { _id: req.params.id, user: req.user.id },  // ownership check
+      { intervalSeconds: intervalSeconds },
+      { new: true }                                // return the updated monitor
+    );
+    if (!monitor) return res.status(404).json({ error: 'Not found' });
+      res.json(monitor);
+  } catch (err) {
+      res.status(400).json({ error: err.message });
+  }
+});
+
 // checks for one monitor starting with the oldest
 app.get('/api/monitors/:id/checks', requireAuth, async (req, res) => {
   try {
