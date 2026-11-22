@@ -10,7 +10,7 @@ export default function MonitorDetail() {
         Back to monitors
       </button>
       <h1>Monitor Detail</h1>
-      <p>Monitor id: {id}</p>
+      <p>Monitor name: {id}</p>
     </div>
   );
 }

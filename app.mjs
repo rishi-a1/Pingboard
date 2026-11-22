@@ -76,6 +76,35 @@ app.delete('/api/monitors/:id', requireAuth, async (req, res) => {
   }
 });
 
+// finding the monitor and returning an error if it doesn't exist in the database
+app.get('/api/monitors/:id', requireAuth, async (req, res) => {
+  try {
+    const monitor = await Monitor.findOne({ _id: req.params.id, user: req.user.id }).lean();
+    if (!monitor) return res.status(404).json({ error: 'Not found' });
+    res.json(monitor);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// checks for one monitor starting with the oldest
+app.get('/api/monitors/:id/checks', requireAuth, async (req, res) => {
+  try {
+    const monitor = await Monitor.findOne({ _id: req.params.id, user: req.user.id }).select('_id').lean();
+    if (!monitor) return res.status(404).json({ error: 'Not found' });
+
+    const hours = Number(req.query.hours) || 24;
+    const since = new Date(Date.now() - hours * 60 * 60 * 1000);
+
+    const checks = await Check.find({ monitor: monitor._id, checkedAt: { $gte: since } })
+      .sort({ checkedAt: 1 })
+      .lean();
+    res.json(checks);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
 app.get('/health', (req, res) => {
   res.send('ok')
 })
