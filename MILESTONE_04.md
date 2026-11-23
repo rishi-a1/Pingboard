@@ -84,15 +84,24 @@ Code: https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shih
 
 Description of research topics above with points
 ---
-6 points - React (Vite, React Router, useEffect, fetch, Recharts latency graph)
-5 points - User authentication with Better Auth (11 total, capped at 10)
+6 points - React: the whole frontend is a React app built with Vite and served by Express. React Router handles the pages (/monitors, /monitors/:id, /login, /register), with the monitor id read from the URL. `useState` drives the forms, and `useEffect` with `fetch` loads monitors and checks from the Express API. Recharts draws the latency history graph, and the recent checks table is built from the same data.
+5 points - User authentication with Better Auth: registration, login, logout and sessions are handled by Better Auth with a MongoDB adapter. In React, a ProtectedRoute component redirects logged-out users to /login. On the server, a `requireAuth` middleware protects every monitor API route, and each query is filtered by the logged-in user's id, so users can only see and change their own monitors. (11 total, capped at 10)
 
 Links to github line number(s) for research topics described above (one link per line)
 ---
-https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/App.jsx#L10-L30 (routes)
-https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/MonitorDetail.jsx#L18-L58 (data loading and graph data)
-https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/ProtectedRoute.jsx#L5-L18 (protected pages)
-https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/app.mjs#L21-L43 (Better Auth config and requireAuth)
+Links to github line number(s) for research topics described above (one link per line)
+---
+React:
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/App.jsx
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/Monitors.jsx
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/MonitorDetail.jsx
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/Register.jsx
+
+Better Auth:
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/app.mjs#L21-L43
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/ProtectedRoute.jsx#L5-L18
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/Register.jsx#L26
+https://github.com/nyu-csci-ua-0467-001-002-fall-2026/final-project-r1shihub/blob/main/frontend/src/Login.jsx#L25
 
 Optional project notes 
 --- 
