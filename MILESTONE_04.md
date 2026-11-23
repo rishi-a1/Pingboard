@@ -108,6 +108,8 @@ Optional project notes
 Test account: ha3235@nyu.edu / hello123
 Limitations: some sites block or rate-limit server requests (401/403/429) and show as "down" even though they work in a browser; Render's free server sleeps when idle, so checks are not collected in the background; a smooth graph needs checks collected over time, which is hard in the grading window. Reload a detail page to see new checks, or check the websites already tracked in the test account.
 
+Also project structure doesn't match exactly to what I mapped out for the first milestone, it has different routes and house style. The nav bar feature was culled as well as the live updates feature but other than that for the most part it is functionally identical.
+
 Attributions
 ---
 Recharts (latency graph): https://recharts.org
