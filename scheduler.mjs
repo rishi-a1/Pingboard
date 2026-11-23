@@ -62,7 +62,7 @@ async function runDueChecks() {
             return true;
         }
         // when this monitor should be checked next, in milliseconds
-        const dueAt = monitor.lastCheckedAt.getTime() + monitor.intervalSeconds * 1000;
+        const dueAt = monitor.lastCheckedAt.getTime() + monitor.intervalSeconds * 1000 - TICK_MS;
         return dueAt <= Date.now();
     });
 
