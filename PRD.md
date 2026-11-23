@@ -13,7 +13,7 @@ When a user adds a monitor, the server checks that the URL is a normal public we
 
 ## What changes
 
-- **Changed:** `app.mjs` (add `checkURL` and call it in `POST /api/monitors`).
+- **Changed:** `app.mjs` (imported `checkURL` from the file checkURL.mjs and call it in `POST /api/monitors`).
 - **Untouched:** database schemas, authentication, the scheduler, and all other routes.
 
 ## Security and privacy

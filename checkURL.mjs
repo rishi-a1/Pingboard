@@ -1,5 +1,5 @@
 // returns an error message if the URL is not allowed, or null if it is fine
-function checkURL(urlString) {
+export function checkURL(urlString) {
   let parsed;
   try {
     parsed = new URL(urlString);
