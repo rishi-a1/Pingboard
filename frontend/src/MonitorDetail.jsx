@@ -147,10 +147,35 @@ export default function MonitorDetail() {
                   <XAxis dataKey="time" />
                   <YAxis unit="ms" width={80}/>
                   <Tooltip />
-                  <Line type="monotone" dataKey="latencyMs" dot={false} />
+                  <Line type="monotone" dataKey="latencyMs" dot={false} connectNulls />
                 </LineChart>
               </ResponsiveContainer>
             </div>
+          )}
+          <h2>Recent checks</h2>
+          {checks.length === 0 && <p>No checks yet.</p>}
+          {checks.length > 0 && (
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Status code</th>
+                  <th>Latency</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {/* getting the most recent checks for the monitor and showing what the requests turned out to be*/}
+                {checks.slice(-10).reverse().map((check) => (
+                  <tr key={check._id}>
+                    <td>{new Date(check.checkedAt).toLocaleTimeString()}</td>
+                    <td>{check.statusCode ?? "-"}</td>
+                    <td>{check.latencyMs !== undefined ? check.latencyMs + " ms" : "-"}</td>
+                    <td>{check.isUp ? "Success" : check.error}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           )}
         </div>
       )}

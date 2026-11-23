@@ -2,7 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Register from './Register.jsx'
 import Login from './Login.jsx'
 import Monitors from './Monitors.jsx'
-import MonitorDetail from './MonitorDetail.jsx'   // new
+import MonitorDetail from './MonitorDetail.jsx' 
 import ProtectedRoute from './ProtectedRoute.jsx'
 
 export default function App() {
