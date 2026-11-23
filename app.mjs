@@ -7,8 +7,9 @@ import path from 'path';
 import {fromNodeHeaders, toNodeHandler} from "better-auth/node";
 import {fileURLToPath} from 'url';
 import {betterAuth} from "better-auth"
-
+import {startScheduler} from './scheduler.mjs';
 import Monitor from './models/monitordb.mjs';
+import checkURL from './checkURL.mjs';
 import './models/checkdb.mjs';
 
 
@@ -56,6 +57,10 @@ app.get('/api/monitors', requireAuth, async (req, res) => {
 
 app.post('/api/monitors', requireAuth, async (req, res) => {
   try {
+    const urlError = checkURL(req.body.url);
+    if (urlError) {
+      return res.status(400).json({ error: urlError });
+    }
     const monitor = await Monitor.create({
       user: req.user.id,
       name: req.body.name,
@@ -135,4 +140,5 @@ app.get('/{*wildcard}', (req, res) => {
 
 const PORT = process.env.PORT ?? 3000;
 await mongoose.connect(process.env.DSN);
+startScheduler();
 app.listen(PORT);
