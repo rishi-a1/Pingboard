@@ -117,7 +117,7 @@ export default function Monitors() {
             <div style={{ border: "1px solid gray", padding: "10px", marginBottom: "10px" }}>
               {/* name links to the monitor's url, status next to it */}
               <a href={monitor.url} target="_blank" rel="noopener noreferrer">{monitor.name}</a>
-              {" - "}{monitor.status}
+              {" - "}{monitor.isActive ? monitor.status : "paused"}
               <div>
                 {/* passing event listener to delete button */}
                 <button onClick={() => handleDelete(monitor._id)}>Delete</button>

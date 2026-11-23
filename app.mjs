@@ -96,8 +96,8 @@ app.get('/api/monitors/:id', requireAuth, async (req, res) => {
 app.post('/api/monitors/:id', requireAuth, async (req, res) => {
   try {
     const intervalSeconds = Number(req.body.intervalSeconds);
-    if (!Number.isInteger(intervalSeconds) || intervalSeconds < 30) {
-      return res.status(400).json({ error: 'Interval must be a whole number of at least 30 seconds' });
+    if (!Number.isInteger(intervalSeconds) || intervalSeconds < 30 || intervalSeconds > 86400) {
+      return res.status(400).json({ error: 'Interval must be a whole number between 30 and 86400 seconds' });
     }
 
     const monitor = await Monitor.findOneAndUpdate(
@@ -106,9 +106,9 @@ app.post('/api/monitors/:id', requireAuth, async (req, res) => {
       { new: true }                                // return the updated monitor
     );
     if (!monitor) return res.status(404).json({ error: 'Not found' });
-      res.json(monitor);
+    res.json(monitor);
   } catch (err) {
-      res.status(400).json({ error: err.message });
+    res.status(400).json({ error: err.message });
   }
 });
 
@@ -125,6 +125,26 @@ app.get('/api/monitors/:id/checks', requireAuth, async (req, res) => {
       .sort({ checkedAt: 1 })
       .lean();
     res.json(checks);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// set a monitor to paused or active
+app.post('/api/monitors/:id/active', requireAuth, async (req, res) => {
+  try {
+    if (typeof req.body.isActive !== 'boolean') {
+      return res.status(400).json({ error: 'isActive must be true or false' });
+    }
+
+    const monitor = await Monitor.findOneAndUpdate(
+      { _id: req.params.id, user: req.user.id },  // ownership check
+      { isActive: req.body.isActive },
+      { new: true }
+    );
+    if (!monitor) return res.status(404).json({ error: 'Not found' });
+
+    res.json(monitor);
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
