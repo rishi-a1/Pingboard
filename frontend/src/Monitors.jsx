@@ -119,14 +119,20 @@ export default function Monitors() {
       <ul>
         {/* turning each monitor object into an <li> */}
         {monitors.map((monitor) => (
-          <li key={monitor._id}>
-            {monitor.name} - {monitor.url} - {monitor.status}
-            {/* passing event listener to delete button */}
-            <button onClick={() => handleDelete(monitor._id)}>Delete</button>
-            {/* passing event listener to viewing monitor button */}
-            <button type="button" onClick={() => {handleGoToDetail(monitor._id)}}>
-                View Monitor in Detail
-            </button>
+          <li key={monitor._id} style={{ listStyle: "none" }}>
+            <div style={{ border: "1px solid gray", padding: "10px", marginBottom: "10px" }}>
+              {/* name links to the monitor's url, status next to it */}
+              <a href={monitor.url} target="_blank" rel="noopener noreferrer">{monitor.name}</a>
+              {" - "}{monitor.status}
+              <div>
+                {/* passing event listener to delete button */}
+                <button onClick={() => handleDelete(monitor._id)}>Delete</button>
+                {/* passing event listener to viewing monitor button */}
+                <button type="button" onClick={() => {handleGoToDetail(monitor._id)}}>
+                  View Monitor in Detail
+                </button>
+              </div>
+            </div>
           </li>
         ))}
       </ul>
