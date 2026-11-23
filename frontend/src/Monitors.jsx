@@ -36,12 +36,6 @@ export default function Monitors() {
     setErrorMessage("");
 
     try {
-      if (checkURl(url)) {
-
-      }
-      else {
-
-      }
       const response = await fetch("/api/monitors", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
