@@ -96,8 +96,8 @@ app.get('/api/monitors/:id', requireAuth, async (req, res) => {
 app.post('/api/monitors/:id', requireAuth, async (req, res) => {
   try {
     const intervalSeconds = Number(req.body.intervalSeconds);
-    if (!Number.isInteger(intervalSeconds) || intervalSeconds < 45 || intervalSeconds > 86400) {
-      return res.status(400).json({ error: 'Interval must be a whole number between 45 and 86400 seconds' });
+    if (!Number.isInteger(intervalSeconds) || intervalSeconds < 75 || intervalSeconds > 86400) {
+      return res.status(400).json({ error: 'Interval must be a whole number between 75 and 86400 seconds' });
     }
 
     const monitor = await Monitor.findOneAndUpdate(
