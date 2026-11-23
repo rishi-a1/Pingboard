@@ -10,7 +10,7 @@ import {betterAuth} from "better-auth"
 import {startScheduler} from './scheduler.mjs';
 import Monitor from './models/monitordb.mjs';
 import {checkURL} from './checkURL.mjs';
-import './models/checkdb.mjs';
+import Check from './models/checkdb.mjs';
 
 
 const app = express();
