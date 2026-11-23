@@ -1,7 +1,7 @@
 import Monitor from './models/monitordb.mjs';
 import Check from './models/checkdb.mjs';
 
-const TICK_MS = 15 * 1000;     // how often we look for due monitors - this number is less than the minimum option for the form
+const TICK_MS = 5 * 1000;     // how often we look for due monitors - this number is less than the minimum option for the form
 const TIMEOUT_MS = 10 * 1000;  // give up on a site after this long
 let isRunning = false;         // stops a slow tick from overlapping the next one
 

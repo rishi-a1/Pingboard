@@ -7,7 +7,7 @@ const MonitorSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true, maxlength: 60 },
   url: { type: String, required: true, trim: true },
   // how often the scheduler pings the URL (minimum 30 seconds)
-  intervalSeconds: { type: Number, default: 60, min: 30 },
+  intervalSeconds: { type: Number, default: 90, min: 75 },
   // responses slower than this mark the monitor as "degraded"
   latencyThresholdMs: { type: Number, default: 800, min: 50 },
   // false = paused, scheduler skips it
